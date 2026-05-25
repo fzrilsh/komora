@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>The Komodo Chronicle — A Historical Broadsheet</title>
+  <meta name="description" content="The Komodo Chronicle — Your premier source for dispatches from the Lesser Sunda Islands. A historical broadsheet newspaper covering the discovery of Varanus komodoensis." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Config: Design Tokens from Stitch MCP -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#171615",
+            "primary-container": "#2c2a29",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#95918f",
+            "inverse-primary": "#cac5c4",
+            "secondary": "#765749",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#fed4c2",
+            "on-secondary-container": "#795a4c",
+            "tertiary": "#151617",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#2a2a2b",
+            "on-tertiary-container": "#929192",
+            "surface": "#fef9f0",
+            "surface-bright": "#fef9f0",
+            "surface-dim": "#ded9d1",
+            "surface-container": "#f2ede4",
+            "surface-container-low": "#f8f3ea",
+            "surface-container-high": "#ece8df",
+            "surface-container-highest": "#e7e2d9",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#e7e2d9",
+            "surface-tint": "#615e5c",
+            "on-surface": "#1d1c16",
+            "on-surface-variant": "#4d4541",
+            "inverse-surface": "#32302a",
+            "inverse-on-surface": "#f5f0e7",
+            "outline": "#7e7570",
+            "outline-variant": "#cfc4be",
+            "background": "#fef9f0",
+            "on-background": "#1d1c16",
+            "paper-stain": "#E8DBC5",
+            "print-rule": "#A89984",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#e7e1df",
+            "primary-fixed-dim": "#cac5c4",
+            "on-primary-fixed": "#1d1b1a",
+            "on-primary-fixed-variant": "#494645",
+            "secondary-fixed": "#ffdbcc",
+            "secondary-fixed-dim": "#e6bead",
+            "on-secondary-fixed": "#2c160b",
+            "on-secondary-fixed-variant": "#5c4033",
+            "tertiary-fixed": "#e4e2e3",
+            "tertiary-fixed-dim": "#c8c6c7",
+            "on-tertiary-fixed": "#1b1b1c",
+            "on-tertiary-fixed-variant": "#474648",
+          },
+          spacing: {
+            "rule-thin": "1px",
+            "rule-thick": "4px",
+            "margin-page": "2rem",
+            "margin-page-mobile": "1rem",
+            "gutter-grid": "1.5rem",
+            "section-gap": "3rem",
+          },
+          fontFamily: {
+            "masthead": ['"Playfair Display"', 'serif'],
+            "headline-lg": ['"Playfair Display"', 'serif'],
+            "headline-lg-mobile": ['"Playfair Display"', 'serif'],
+            "headline-md": ['"Playfair Display"', 'serif'],
+            "body-lg": ['"Literata"', 'serif'],
+            "body-sm": ['"Literata"', 'serif'],
+            "metadata": ['"Courier Prime"', 'monospace'],
+            "label": ['"Courier Prime"', 'monospace'],
+          },
+          fontSize: {
+            "masthead": ["80px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "900" }],
+            "masthead-mobile": ["40px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "900" }],
+            "masthead-tablet": ["56px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "900" }],
+            "headline-lg": ["48px", { lineHeight: "1.2", fontWeight: "700" }],
+            "headline-lg-mobile": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+            "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "700" }],
+            "headline-md-mobile": ["24px", { lineHeight: "1.3", fontWeight: "700" }],
+            "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            "body-sm": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+            "metadata": ["14px", { lineHeight: "1.4", fontWeight: "400" }],
+            "label": ["12px", { lineHeight: "1.2", fontWeight: "700" }],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       KOMODO CHRONICLE — CUSTOM STYLES
+       Design System: Historical Broadside / 1920s Newspaper
+       ============================================================ */
+
+    /* Paper Grain Texture Overlay */
+    body {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+      background-color: #fef9f0;
+    }
+
+    /* Drop Cap for Lead Stories */
+    .drop-cap::first-letter {
+      font-size: 4.5em;
+      float: left;
+      margin-right: 0.08em;
+      margin-top: 0.05em;
+      line-height: 0.75;
+      font-family: "Playfair Display", serif;
+      font-weight: 900;
+      color: #765749;
+    }
+
+    /* Sepia / Halftone Image Filter */
+    .img-sepia {
+      filter: sepia(0.6) grayscale(1) contrast(1.2);
+      transition: filter 0.4s ease;
+    }
+    .img-sepia:hover {
+      filter: sepia(0.3) grayscale(0.6) contrast(1.15);
+    }
+
+    /* Justified text for newspaper columns */
+    .text-justify {
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+
+    /* Double Border Section Breaks */
+    .double-rule {
+      border-top: 4px solid #171615;
+      padding-top: 2px;
+      position: relative;
+    }
+    .double-rule::after {
+      content: '';
+      display: block;
+      border-top: 1px solid #171615;
+      position: absolute;
+      top: 6px;
+      left: 0;
+      right: 0;
+    }
+
+    /* Interactive inversion for buttons & links */
+    .ink-invert {
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .ink-invert:hover {
+      background-color: #171615;
+      color: #fef9f0;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Nav link active state */
+    .nav-link-active {
+      border-bottom: 2px solid #171615;
+      padding-bottom: 2px;
+      font-weight: 700;
+    }
+
+    /* Column rule for multi-column text */
+    .col-rule {
+      column-rule: 1px solid #A89984;
+    }
+
+    /* Stain edge effect for aside blocks */
+    .stain-edge {
+      box-shadow: inset 0 0 30px rgba(232, 219, 197, 0.5);
+    }
+
+    /* Mobile hamburger menu animation */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease-out, opacity 0.25s ease;
+      opacity: 0;
+    }
+    .mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* Fade-in animation for elements */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.6s ease-out both;
+    }
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+
+    /* Ornamental dingbat */
+    .ornament::before {
+      content: '❧';
+      display: block;
+      text-align: center;
+      font-size: 1.5rem;
+      color: #A89984;
+      margin-bottom: 1rem;
+    }
+
+    /* Print-style horizontal rule with label */
+    .section-label-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label-rule::before,
+    .section-label-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: #A89984;
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+
+  <!-- ============================================================
+       MASTHEAD / HEADER
+       ============================================================ -->
+  <header id="masthead-header" class="w-full max-w-[1440px] mx-auto px-margin-page-mobile md:px-margin-page">
+    <!-- Top info bar -->
+    <div class="flex flex-col sm:flex-row justify-between items-center py-2 border-b border-primary/30">
+      <span class="font-metadata text-metadata text-on-surface-variant">VOL. I ... NO. 1</span>
+      <span class="font-metadata text-metadata text-on-surface-variant hidden sm:block">FLORES SEA, DUTCH EAST INDIES</span>
+      <span class="font-metadata text-metadata text-on-surface-variant">Tuesday, October 26, 1926</span>
+    </div>
+
+    <!-- Masthead Title -->
+    <div class="border-b-[4px] border-primary pb-1">
+      <h1 class="font-masthead text-masthead-mobile sm:text-masthead-tablet lg:text-masthead text-primary uppercase tracking-tighter w-full text-center py-4 md:py-6 select-none">
+        The Komodo Chronicle
+      </h1>
+    </div>
+
+    <!-- Navigation Desktop -->
+    <nav id="nav-desktop" class="hidden md:flex w-full justify-center items-center gap-6 lg:gap-8 py-2 border-b border-primary/30">
+      <a id="nav-world" class="text-primary nav-link-active font-label text-label uppercase ink-invert px-2 py-1" href="#section-world">WORLD</a>
+      <a id="nav-politics" class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1" href="#section-secondary">POLITICS</a>
+      <a id="nav-commerce" class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1" href="#section-commerce">COMMERCE</a>
+      <a id="nav-society" class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1" href="#section-society">SOCIETY</a>
+      <a id="nav-sports" class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1" href="#section-sports">SPORTS</a>
+      <a id="nav-culture" class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1" href="#section-culture">CULTURE</a>
+      <div class="flex gap-3 ml-auto">
+        <button id="btn-archive" class="ink-invert p-1" aria-label="Archive">
+          <span class="material-symbols-outlined text-[20px]">archive</span>
+        </button>
+        <button id="btn-settings" class="ink-invert p-1" aria-label="Settings">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Navigation Mobile -->
+    <div class="md:hidden flex items-center justify-between py-2 border-b border-primary/30">
+      <span class="font-label text-label uppercase text-primary">Menu</span>
+      <button id="btn-mobile-menu" class="ink-invert p-1" aria-label="Toggle menu" aria-expanded="false">
+        <span class="material-symbols-outlined text-[24px]" id="mobile-menu-icon">menu</span>
+      </button>
+    </div>
+    <nav id="nav-mobile" class="mobile-menu md:hidden flex flex-col items-center gap-3 py-3 border-b border-primary/30">
+      <a class="text-primary font-label text-label uppercase ink-invert px-2 py-1 w-full text-center" href="#section-world">WORLD</a>
+      <a class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1 w-full text-center" href="#section-secondary">POLITICS</a>
+      <a class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1 w-full text-center" href="#section-commerce">COMMERCE</a>
+      <a class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1 w-full text-center" href="#section-society">SOCIETY</a>
+      <a class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1 w-full text-center" href="#section-sports">SPORTS</a>
+      <a class="text-on-surface-variant font-label text-label uppercase ink-invert px-2 py-1 w-full text-center" href="#section-culture">CULTURE</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main class="w-full max-w-[1440px] mx-auto px-margin-page-mobile md:px-margin-page mt-6 md:mt-8">
+
+    <!-- =====================================================
+         SECTION 1: LEAD STORY + SIDEBAR (World)
+         ===================================================== -->
+    <section id="section-world" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-grid pb-section-gap mb-section-gap animate-fade-in">
+
+      <!-- Lead Story (Cols 1-2) -->
+      <article id="article-lead" class="lg:col-span-2 lg:pr-gutter-grid lg:border-r border-print-rule">
+
+        <!-- Lead Headline -->
+        <h2 class="font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-primary mb-3 md:mb-4 leading-tight uppercase">
+          REPTILIAN GIANTS UNVEILED TO WESTERN SCIENCE
+        </h2>
+
+        <!-- Sub-headline -->
+        <h3 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-surface-variant mb-4 md:mb-6 italic">
+          Lieutenant van Steyn van Hensbroek Confirms Existence of 'Land Crocodiles' on Flores Sea Isle
+        </h3>
+
+        <!-- Lead Image -->
+        <figure class="mb-6 border border-primary p-[3px]">
+          <img
+            id="img-lead"
+            alt="Early expedition camp in the Lesser Sunda Islands, 1926 — tents and men in pith helmets examining maps"
+            class="w-full h-auto img-sepia object-cover aspect-video"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLO28ZO5hRS4EAlIrvQQuDW1pI6ONZyGDw1JRSipth8l3JoL5lSJ7VzmDN11MgSLlepNDAIzfhuxS8bNJQgCWUoNB-BxY2iryExFhOUT0etmVebzC0CMZ6O2SHVtGt28MjXGpxgl75HfEoSuExKRB0Tmi7nvWKw8sOAZtMYlYXQuJN988m70HacyDLix0_E8bb9XujHkoPnvYhqKspBMo8F0jUL1glDwIJLkz0nzhc7O5_NQV_d04hD2788_MS80LOykWkUwN5bRA"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption class="font-metadata text-metadata mt-2 border-t border-primary pt-1 text-on-surface-variant">
+            Fig 1. — Base camp established by early naturalists investigating reports of gigantic lizards in the Lesser Sunda Islands.
+          </figcaption>
+        </figure>
+
+        <!-- Lead Body Copy — 2 columns on md+, with drop cap -->
+        <div class="font-body-lg text-body-lg text-justify drop-cap columns-1 md:columns-2 gap-8 col-rule">
+          <p class="mb-4">Reports have long circulated amongst the pearl fishers and indigenous populations of the Lesser Sunda Islands regarding formidable "land crocodiles" of prodigious size. These accounts, previously dismissed by the scientific community of Batavia as mere native superstition, have now been spectacularly corroborated.</p>
+          <p class="mb-4">Lieutenant van Steyn van Hensbroek of the Dutch Colonial Administration, spurred by relentless rumors, mounted an expedition to the rugged island of Komodo. His efforts have yielded undeniable proof: the procurement of a specimen exceeding two meters in length, accompanied by photographic evidence of creatures purported to reach far greater proportions.</p>
+          <p class="mb-4">The dispatched specimen now resides at the Zoological Museum in Buitenzorg (Bogor), where Director Peter Ouwens is undertaking a formal taxonomic description. Preliminary assessments suggest a close relation to the monitor lizards (Varanidae), yet distinguished by a sheer mass and robust skeletal structure previously unknown in extant squamates.</p>
+          <p class="mb-4">This discovery forces a reevaluation of island gigantism and the isolated evolutionary trajectories prevalent in the Wallacea region. Scientists theorize these titans may represent a relict population, survivors from an epoch when massive reptiles dominated vast swathes of the Australasian landmass.</p>
+        </div>
+      </article>
+
+      <!-- Sidebar (Col 3) -->
+      <aside id="sidebar-myths" class="bg-paper-stain p-4 md:p-6 border border-primary stain-edge animate-fade-in animate-delay-2">
+
+        <!-- Sidebar Heading -->
+        <h3 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-4 border-b border-primary pb-2 text-center uppercase">
+          The 'Ora' in Local Myth
+        </h3>
+
+        <!-- Sidebar Body -->
+        <div class="font-body-sm text-body-sm text-justify mb-6">
+          <p class="mb-4">To the inhabitants of Komodo village, the creature is known simply as the <em>ora</em>. Local lore treats the beasts with a mixture of reverence and pragmatic caution, viewing them not merely as animals, but as ancestral spirits or manifestations of the island's untamed nature.</p>
+          <p>Tales speak of individuals ambushed by stealthy giants emerging from the tall grasses, their serrated teeth capable of downing water buffalo and wild boar with terrifying efficiency.</p>
+        </div>
+
+        <!-- Classification Table -->
+        <div class="border-t border-b border-primary py-4 mt-6">
+          <h4 class="font-label text-label uppercase text-center mb-4 tracking-widest">[Scientific Classification]</h4>
+          <ul id="taxonomy-list" class="font-metadata text-metadata space-y-2">
+            <li class="flex justify-between border-b border-primary/20 pb-1"><span>Kingdom:</span> <span>Animalia</span></li>
+            <li class="flex justify-between border-b border-primary/20 pb-1"><span>Phylum:</span> <span>Chordata</span></li>
+            <li class="flex justify-between border-b border-primary/20 pb-1"><span>Class:</span> <span>Reptilia</span></li>
+            <li class="flex justify-between border-b border-primary/20 pb-1"><span>Order:</span> <span>Squamata</span></li>
+            <li class="flex justify-between border-b border-primary/20 pb-1"><span>Family:</span> <span>Varanidae</span></li>
+            <li class="flex justify-between font-bold"><span>Genus:</span> <span>Varanus</span></li>
+          </ul>
+        </div>
+
+        <!-- Subscribe CTA -->
+        <div class="mt-8 text-center">
+          <button id="btn-subscribe" class="border border-primary px-4 py-2 font-metadata text-metadata uppercase ink-invert tracking-wider">
+            Subscribe for Dispatches
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- =====================================================
+         DOUBLE RULE SECTION BREAK
+         ===================================================== -->
+    <div class="double-rule mb-section-gap pt-4" aria-hidden="true">
+      <span class="section-label-rule font-label text-label uppercase text-secondary tracking-widest">
+        Further Dispatches
+      </span>
+    </div>
+
+    <!-- =====================================================
+         SECTION 2: THREE COLUMN ARTICLES
+         ===================================================== -->
+    <section id="section-secondary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-grid mb-section-gap">
+
+      <!-- Article 1: Miocene Origin -->
+      <article id="article-miocene" class="md:border-r border-print-rule md:pr-gutter-grid animate-fade-in animate-delay-1">
+        <span class="font-label text-label uppercase tracking-widest text-secondary mb-2 block">[SCIENCE]</span>
+        <h4 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-3">Echoes of the Miocene: The Australian Origin</h4>
+        <p class="font-body-sm text-body-sm text-justify mb-4">Contrary to initial assumptions that the Komodo dragon evolved its massive size in insular isolation, emerging fossil evidence paints a different picture. Paleontologists suggest these creatures originated in Australia during the Miocene epoch, dispersing westward across the Indonesian archipelago during periods of lowered sea levels before becoming isolated.</p>
+        <a id="link-miocene" class="font-metadata text-metadata uppercase underline ink-invert px-1 tracking-wide" href="#">Read Full Analysis →</a>
+      </article>
+
+      <!-- Article 2: Burden Expedition -->
+      <article id="article-burden" class="md:border-r border-print-rule md:pr-gutter-grid animate-fade-in animate-delay-2">
+        <span class="font-label text-label uppercase tracking-widest text-secondary mb-2 block">[EXPEDITION]</span>
+        <h4 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-3">The Douglas Burden Expedition</h4>
+        <div class="mb-4 border border-primary p-[3px] bg-primary">
+          <img
+            id="img-burden"
+            alt="Close-up photograph of a Komodo dragon's head, processed in vintage 1920s newspaper halftone style"
+            class="w-full h-32 md:h-40 object-cover img-sepia"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeeTcvJTn9BvmBnN4UYWCI6MOd6TNQ15_rQBGIYoECBZtILbKTpvxXCwpM539qcqDqyLuhrjV4subnO7B445gOtfUXFS6HBKIaH9uO3j7YIruM408N15S7304Fwm3H286k7M74H-oidO_wDixwRav1oF1--MczknjkMF8sRledfAt-QCdSQCJAQuYrWiiaF1OrFRooVzngwb5t9xyEJZKtWnI8UfsPuyw1cpMnWpraKIGvxAxhpO6E6Kj41btzj6ONdJxTIzABhLc"
+            loading="lazy"
+          />
+        </div>
+        <p class="font-body-sm text-body-sm text-justify mb-4">W. Douglas Burden's recent foray to the island has not only secured further specimens for the American Museum of Natural History but has also firmly established the moniker "Komodo Dragon" in the public consciousness, captivating audiences across the Atlantic.</p>
+        <a id="link-burden" class="font-metadata text-metadata uppercase underline ink-invert px-1 tracking-wide" href="#">Expedition Logs →</a>
+      </article>
+
+      <!-- Article 3: Conservation -->
+      <article id="article-conservation" class="animate-fade-in animate-delay-3">
+        <span class="font-label text-label uppercase tracking-widest text-secondary mb-2 block">[CONSERVATION]</span>
+        <h4 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-3">Conservation History: Establishment of the Park</h4>
+        <p class="font-body-sm text-body-sm text-justify mb-4">In light of the intense international interest and the precarious nature of island ecosystems, calls are growing within the Colonial Administration to establish formal protections. Proposals are being drafted to designate the islands of Komodo, Rinca, and Padar as a protected reserve to ensure the survival of this prehistoric remnant.</p>
+        <a id="link-conservation" class="font-metadata text-metadata uppercase underline ink-invert px-1 tracking-wide" href="#">Review Proposals →</a>
+      </article>
+    </section>
+
+    <!-- =====================================================
+         DOUBLE RULE SECTION BREAK
+         ===================================================== -->
+    <div class="double-rule mb-section-gap pt-4" aria-hidden="true">
+      <span class="section-label-rule font-label text-label uppercase text-secondary tracking-widest">
+        Commerce & Society
+      </span>
+    </div>
+
+    <!-- =====================================================
+         SECTION 3: COMMERCE & SOCIETY
+         ===================================================== -->
+    <section id="section-commerce" class="grid grid-cols-1 lg:grid-cols-4 gap-gutter-grid mb-section-gap">
+
+      <!-- Commerce Lead -->
+      <article id="article-spice" class="lg:col-span-2 lg:border-r border-print-rule lg:pr-gutter-grid animate-fade-in">
+        <span class="font-label text-label uppercase tracking-widest text-secondary mb-2 block">[COMMERCE]</span>
+        <h4 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-3">Spice Routes Disrupted: Monsoon Season Delays Threaten Clove Supply</h4>
+        <p class="font-body-sm text-body-sm text-justify mb-4">Severe weather patterns across the Banda Sea have caused significant delays to merchant vessels carrying the season's clove harvest. Traders in Makassar report a 40% reduction in arrivals compared to the previous quarter, driving prices upward in the European markets. The Dutch East Indies Company dispatches indicate that alternative routes through the Strait of Lombok are being considered to mitigate further disruptions.</p>
+        <p class="font-body-sm text-body-sm text-justify mb-4">Local cultivators on Ternate and Tidore express concern over the perishability of their harvests, urging the colonial administration to invest in improved harbor infrastructure to reduce loading times during favorable weather windows.</p>
+      </article>
+
+      <!-- Society Column -->
+      <article id="article-society" class="lg:border-r border-print-rule lg:pr-gutter-grid animate-fade-in animate-delay-1">
+        <span class="font-label text-label uppercase tracking-widest text-secondary mb-2 block">[SOCIETY]</span>
+        <h4 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-3">Governor-General's Garden Party Draws Notable Attendance</h4>
+        <p class="font-body-sm text-body-sm text-justify mb-4">The annual autumn reception at the Bogor Palace gardens attracted over three hundred distinguished guests from across the archipelago. Among the attendees were prominent scientists, military officials, and members of the local aristocracy. The evening featured a lecture on the recent zoological discoveries in the Lesser Sundas.</p>
+      </article>
+
+      <!-- Short Notices -->
+      <aside id="section-notices" class="bg-paper-stain p-4 border border-primary stain-edge animate-fade-in animate-delay-2">
+        <h4 class="font-label text-label uppercase text-center mb-4 tracking-widest border-b border-primary pb-2">[SHORT NOTICES]</h4>
+        <ul class="font-metadata text-metadata space-y-3">
+          <li class="border-b border-primary/20 pb-2">
+            <strong>SHIPPING:</strong> S.S. Van Heutsz arrives Surabaya, 30 Oct. Cargo: textiles, machinery.
+          </li>
+          <li class="border-b border-primary/20 pb-2">
+            <strong>WEATHER:</strong> Monsoon expected to intensify. Small craft warnings in effect for Flores Sea.
+          </li>
+          <li class="border-b border-primary/20 pb-2">
+            <strong>MARKETS:</strong> Copra prices steady at ƒ12.50 per quintal. Rubber softening.
+          </li>
+          <li>
+            <strong>TELEGRAPH:</strong> Cable service to Batavia restored after three-day interruption.
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- =====================================================
+         DOUBLE RULE SECTION BREAK
+         ===================================================== -->
+    <div class="double-rule mb-section-gap pt-4" aria-hidden="true">
+      <span class="section-label-rule font-label text-label uppercase text-secondary tracking-widest">
+        Sports & Culture
+      </span>
+    </div>
+
+    <!-- =====================================================
+         SECTION 4: SPORTS & CULTURE
+         ===================================================== -->
+    <section id="section-sports" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-grid mb-section-gap">
+
+      <!-- Sports -->
+      <article id="article-sports" class="md:border-r border-print-rule md:pr-gutter-grid animate-fade-in">
+        <span class="font-label text-label uppercase tracking-widest text-secondary mb-2 block">[SPORTS]</span>
+        <h4 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-3">Inter-Island Regatta Results: Makassar Schooner Claims Victory</h4>
+        <p class="font-body-sm text-body-sm text-justify mb-4">The annual Flores Sea Regatta concluded yesterday with the <em>Sinar Pagi</em>, a traditional pinisi schooner out of Makassar, claiming first place in the long-distance category. Captained by the experienced Haji Daeng Mangalle, the vessel completed the Komodo-Labuan Bajo-Ende circuit in a remarkable forty-seven hours, besting twelve competitors despite challenging crosswinds in the Sape Strait.</p>
+        <p class="font-body-sm text-body-sm text-justify">Race officials noted that this year's regatta attracted the highest number of entrants since its inception, reflecting the growing commercial and sporting interest in traditional Bugis seamanship.</p>
+      </article>
+
+      <!-- Culture -->
+      <article id="section-culture" class="animate-fade-in animate-delay-1">
+        <span class="font-label text-label uppercase tracking-widest text-secondary mb-2 block">[CULTURE]</span>
+        <h4 class="font-headline-md text-headline-md-mobile md:text-headline-md text-primary mb-3">Batik Exhibition Opens in Batavia: 'Living Patterns' of the Archipelago</h4>
+        <p class="font-body-sm text-body-sm text-justify mb-4">A comprehensive exhibition of batik textiles from across the Dutch East Indies has opened at the Batavia Arts Society Hall, showcasing over two hundred works from Java, Sumatra, and the outer islands. Curators describe the collection as a "cartography of culture," with each regional motif encoding centuries of local mythology, agricultural cycles, and social hierarchy.</p>
+        <p class="font-body-sm text-body-sm text-justify">The exhibition will run through December and includes daily demonstrations by master batik artisans from Solo and Yogyakarta. Admission is free for all colonial subjects and one guilder for European visitors.</p>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer id="site-footer" class="w-full max-w-[1440px] mx-auto px-margin-page-mobile md:px-margin-page pb-12 mt-section-gap">
+    <!-- Thick rule -->
+    <div class="border-t-[4px] border-primary pt-6 md:pt-8">
+
+      <!-- Footer Masthead -->
+      <h2 class="font-masthead text-headline-md text-primary text-center mb-4">The Komodo Chronicle</h2>
+
+      <!-- Ornament -->
+      <div class="ornament"></div>
+
+      <!-- Footer Links -->
+      <div class="flex gap-4 md:gap-6 flex-wrap justify-center mb-4">
+        <a id="footer-privacy" class="text-on-surface-variant font-metadata text-metadata uppercase ink-invert underline px-1" href="#">Privacy Policy</a>
+        <a id="footer-terms" class="text-on-surface-variant font-metadata text-metadata uppercase ink-invert underline px-1" href="#">Terms of Service</a>
+        <a id="footer-advertising" class="text-on-surface-variant font-metadata text-metadata uppercase ink-invert underline px-1" href="#">Advertising</a>
+        <a id="footer-contact" class="text-on-surface-variant font-metadata text-metadata uppercase ink-invert underline px-1" href="#">Contact Us</a>
+        <a id="footer-archive" class="text-on-surface-variant font-metadata text-metadata uppercase ink-invert underline px-1" href="#">Archive Access</a>
+      </div>
+
+      <!-- Copyright -->
+      <p class="font-metadata text-metadata text-on-surface-variant text-center mt-4">© 1926 KOMODO PRESS CORPS — ARCHIVAL RECORD</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT: Interactivity
+       ============================================================ -->
+  <script>
+    // ========================================
+    // Mobile Menu Toggle
+    // ========================================
+    const btnMobileMenu = document.getElementById('btn-mobile-menu');
+    const navMobile = document.getElementById('nav-mobile');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    if (btnMobileMenu && navMobile) {
+      btnMobileMenu.addEventListener('click', () => {
+        const isOpen = navMobile.classList.toggle('open');
+        btnMobileMenu.setAttribute('aria-expanded', isOpen);
+        mobileMenuIcon.textContent = isOpen ? 'close' : 'menu';
+      });
+
+      // Close menu when a link is clicked
+      navMobile.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMobile.classList.remove('open');
+          btnMobileMenu.setAttribute('aria-expanded', 'false');
+          mobileMenuIcon.textContent = 'menu';
+        });
+      });
+    }
+
+    // ========================================
+    // Scroll-based Fade-in Animations
+    // ========================================
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.1,
+    };
+
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe all articles and asides for scroll animation
+    document.querySelectorAll('article, aside').forEach((el, index) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = `opacity 0.6s ease ${index * 0.08}s, transform 0.6s ease ${index * 0.08}s`;
+      fadeObserver.observe(el);
+    });
+
+    // ========================================
+    // Active Nav Link Highlight on Scroll
+    // ========================================
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('#nav-desktop a[href^="#"]');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.remove('nav-link-active', 'text-primary');
+            link.classList.add('text-on-surface-variant');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('nav-link-active', 'text-primary');
+              link.classList.remove('text-on-surface-variant');
+            }
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(section => navObserver.observe(section));
+
+    // ========================================
+    // Subscribe Button Interaction
+    // ========================================
+    const btnSubscribe = document.getElementById('btn-subscribe');
+    if (btnSubscribe) {
+      btnSubscribe.addEventListener('click', () => {
+        btnSubscribe.textContent = '✓ DISPATCHES SUBSCRIBED';
+        btnSubscribe.classList.add('bg-primary', 'text-on-primary');
+        btnSubscribe.disabled = true;
+        setTimeout(() => {
+          btnSubscribe.textContent = 'SUBSCRIBE FOR DISPATCHES';
+          btnSubscribe.classList.remove('bg-primary', 'text-on-primary');
+          btnSubscribe.disabled = false;
+        }, 3000);
+      });
+    }
+
+    // ========================================
+    // Print current date in period-accurate format
+    // (keeps the newspaper feel alive)
+    // ========================================
+    const dateEl = document.querySelector('header span:last-child');
+    // We keep the historical date for authenticity — no override needed
+  </script>
+
+</body>
+</html>
